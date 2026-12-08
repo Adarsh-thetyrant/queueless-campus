@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueLess — Campus Canteen</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">q</span>
+        <span>queue<span class="brand-light">less</span></span>
+      </a>
+
+      <div class="topbar-right">
+        <span class="canteen-label">● SVIT Canteen</span>
+        <button class="mode-button" id="viewToggle" type="button">
+          Kitchen view →
+        </button>
+      </div>
+    </header>
+
+    <main id="studentView">
+      <section class="hero">
+        <p class="eyebrow">YOUR BREAK, BACK IN YOUR HANDS</p>
+        <h1>Good food.<br><em>Zero waiting.</em></h1>
+        <p class="hero-description">
+          Order before the rush. Pick it up when your break starts.
+        </p>
+      </section>
+
+      <section class="order-layout">
+        <div class="menu-column">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE CANTEEN, ON YOUR TERMS</p>
+              <h2>Today's menu</h2>
+            </div>
+
+            <label class="pickup-picker">
+              Pickup window
+              <select id="pickupSlot">
+                <option>10:20 AM — Short break</option>
+                <option>1:00 PM — Lunch</option>
+                <option>1:15 PM — Lunch</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <aside class="cart-card">
+          <p class="eyebrow">YOUR ORDER</p>
+          <h2>Break basket</h2>
+
+          <div id="cartItems"></div>
+
+          <div class="cart-total">
+            <span>Total</span>
+            <strong>₹<span id="cartTotal">0</span></strong>
+          </div>
+
+          <button class="primary-button" id="placeOrderButton" type="button">
+            Place preorder <span>→</span>
+          </button>
+
+          <p class="small-note">Pay at pickup · Demo only</p>
+        </aside>
+      </section>
+
+      <p class="order-notice" id="orderNotice" role="status" hidden></p>
+    </main>
+
+    <main id="kitchenView" hidden>
+      <section class="kitchen-heading">
+        <div>
+          <p class="eyebrow">CANTEEN DASHBOARD</p>
+          <h1>Kitchen <em>queue.</em></h1>
+          <p>View orders and update their pickup status.</p>
+        </div>
+        <span class="demo-label">LOCAL DEMO</span>
+      </section>
+
+      <section class="stats">
+        <div>
+          <small>ACTIVE ORDERS</small>
+          <strong id="activeCount">0</strong>
+        </div>
+        <div>
+          <small>ITEMS TO PREPARE</small>
+          <strong id="itemsToPrepare">0</strong>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="queue-title">Incoming orders</h2>
+        <div class="order-list" id="orderList"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>QueueLess · Made for campus breaks</span>
+      <span>Student project demo</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
